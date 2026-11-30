@@ -14,6 +14,8 @@ using Odyssey.Domain.Users;
 using Odyssey.Domain.Users.Admins;
 using Odyssey.Domain.Users.Customers;
 using Odyssey.Domain.Users.Owners;
+using Odyssey.Domain.Users.SuperUsers;
+using Odyssey.Infrastructure;
 
 namespace Odyssey.Infrastructure.Common.Persistence;
 
@@ -57,6 +59,8 @@ public class OdysseyDbContext : DbContext,
 
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Owner> Owners => Set<Owner>();
+
+    public DbSet<SuperUser> SuperUsers => Set<SuperUser>();
 
     public async Task<User?> FindUserByUserNameAsync(string userName, CancellationToken cancellationToken = default)
     {

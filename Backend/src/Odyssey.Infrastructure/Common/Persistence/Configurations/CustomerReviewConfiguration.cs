@@ -15,7 +15,9 @@ public class CustomerReviewConfiguration : IEntityTypeConfiguration<CustomerRevi
 
         // The Review base type is excluded from the model, so map its properties explicitly.
         builder.Property(cr => cr.UserName).IsRequired().HasMaxLength(200);
-        builder.Property(cr => cr.Rate).IsRequired();
+        builder.Property(cr => cr.Rate)
+            .HasMaxLength(5)
+            .IsRequired();
         builder.Property(cr => cr.Description).HasMaxLength(1000);
 
         builder.Property(cr => cr.ToCustomerUserName).IsRequired().HasMaxLength(200);

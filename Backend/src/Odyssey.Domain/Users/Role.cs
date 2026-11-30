@@ -4,5 +4,6 @@ public enum Role
 {
     Customer,
     Owner,
-    Admin
+    Admin,
+    SuperUser
 }

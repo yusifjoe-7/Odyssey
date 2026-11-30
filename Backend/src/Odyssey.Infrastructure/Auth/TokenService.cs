@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Odyssey.Application.Common.Auth;
+using Odyssey.Infrastructure;
 using Odyssey.Domain.Users;
 
 namespace Odyssey.Infrastructure.Auth;

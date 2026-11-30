@@ -15,7 +15,9 @@ public class HostReviewConfiguration : IEntityTypeConfiguration<HostReview>
 
         // The Review base type is excluded from the model, so map its properties explicitly.
         builder.Property(hr => hr.UserName).IsRequired().HasMaxLength(200);
-        builder.Property(hr => hr.Rate).IsRequired();
+        builder.Property(hr => hr.Rate)
+            .HasMaxLength(5)
+            .IsRequired();
         builder.Property(hr => hr.Description).HasMaxLength(1000);
 
         builder.Property(hr => hr.ToId).IsRequired();

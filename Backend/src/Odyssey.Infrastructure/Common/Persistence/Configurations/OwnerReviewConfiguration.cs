@@ -15,7 +15,9 @@ public class OwnerReviewConfiguration : IEntityTypeConfiguration<OwnerReview>
 
         // The Review base type is excluded from the model, so map its properties explicitly.
         builder.Property(or => or.UserName).IsRequired().HasMaxLength(200);
-        builder.Property(or => or.Rate).IsRequired();
+        builder.Property(or => or.Rate)
+            .HasMaxLength(5)
+            .IsRequired();
         builder.Property(or => or.Description).HasMaxLength(1000);
 
         builder.Property(or => or.ToOwnerUserName).IsRequired().HasMaxLength(200);
