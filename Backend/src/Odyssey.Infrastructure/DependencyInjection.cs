@@ -37,6 +37,8 @@ public static class DependencyInjection
 
         services.AddScoped<IUploadFileStorage, MinioUploadFileStorage>();
 
+        services.AddHttpContextAccessor();
+
         return services;
     }
 }

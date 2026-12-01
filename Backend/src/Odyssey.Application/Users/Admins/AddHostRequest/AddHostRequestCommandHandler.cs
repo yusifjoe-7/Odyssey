@@ -28,7 +28,7 @@ public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestComman
 
         // Add the images in MinIO (main image first, then the additional host images).
         IEnumerable<Microsoft.AspNetCore.Http.IFormFile> allImages =
-            request.HostImages.Prepend(request.MainImageKey);
+            request.HostImages.Prepend(request.MainImage);
 
         var imageKeys = await _uploadFileStorage.UploadManyAsync(allImages, cancellationToken);
 

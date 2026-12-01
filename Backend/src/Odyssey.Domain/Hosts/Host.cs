@@ -16,7 +16,7 @@ public class Host
 
     public int PropertyArea { get; set; }
 
-    public string MainImageKey { get; set; }
+    public string MainImage { get; set; }
 
     public ICollection<HostImages> HostImages { get; set; } = new List<HostImages>();
 

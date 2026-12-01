@@ -19,6 +19,7 @@ public class OwnerConfiguration : IEntityTypeConfiguration<Owner>
         builder.Property(o => o.HashedPassword).IsRequired().HasMaxLength(1000);
         builder.Property(o => o.role).IsRequired();
         builder.Property(o => o.CreatedAt).IsRequired();
+        builder.Property(o => o.RequestLimet).IsRequired();
 
         // Inherited from Client; nullable.
         builder.Property(o => o.ImageKey).HasMaxLength(1000);

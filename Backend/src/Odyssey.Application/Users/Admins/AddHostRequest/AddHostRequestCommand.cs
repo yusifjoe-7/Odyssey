@@ -8,6 +8,6 @@ public record AddHostRequestCommand(
     string Description,
     decimal PricePerNight,
     int PropertyArea,
-    IFormFile MainImageKey,
+    IFormFile MainImage,
     List<IFormFile> HostImages
 ) : IRequest;
