@@ -13,13 +13,15 @@ public class Reservation
     public string OwnerUserName { get; set; }
     public Owner Owner { get; set; }
 
-    public string CustomerUserName { get; set; }
-    public Customer customer { get; set; }
+    public string? CustomerUserName { get; set; }
+    public Customer? customer { get; set; }
     
     public Guid HostId { get; set; }
     public Host host { get; set; }
 
     public decimal TotalPrice { get; set; }
+
+    public BusyTypes BusyWith { get; set; }
 
     public DateOnly From { get; set; }
     public DateOnly To { get; set; }

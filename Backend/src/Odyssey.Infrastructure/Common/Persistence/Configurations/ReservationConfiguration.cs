@@ -17,13 +17,15 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
         builder.Property(r => r.Id).ValueGeneratedNever();
 
         builder.Property(r => r.OwnerUserName).IsRequired().HasMaxLength(200);
-        builder.Property(r => r.CustomerUserName).IsRequired().HasMaxLength(200);
+        // CustomerUserName / customer are now optional.
+        builder.Property(r => r.CustomerUserName).IsRequired(false).HasMaxLength(200);
         builder.Property(r => r.HostId).IsRequired();
+        builder.Property(r => r.BusyWith).IsRequired();
         builder.Property(r => r.From).IsRequired();
         builder.Property(r => r.To).IsRequired();
 
         builder.Property(r => r.TotalPrice)
-            .HasColumnName("decimal(10, 1)")
+            .HasColumnType("decimal(10, 1)")
             .IsRequired();
 
         builder.HasOne(r => r.Owner)
