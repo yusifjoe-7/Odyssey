@@ -22,7 +22,7 @@ public class HostsGlobalQueryHandler : IRequestHandler<HostsQlobalQuery, HostGlo
             .AsNoTracking()
             .OrderBy(h => h.Id)
             .Where(h => IsNotNew ? h.Id > request.LastElement : true)
-            .Take(request.NumberOfPages)
+            .Take(request.NumberOfPages * 20)
             .ToListAsync(cancellationToken);
 
 

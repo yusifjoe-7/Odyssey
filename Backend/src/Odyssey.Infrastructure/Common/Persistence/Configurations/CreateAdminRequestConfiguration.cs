@@ -21,5 +21,8 @@ public class CreateAdminRequestConfiguration : IEntityTypeConfiguration<CreateAd
 
         builder.Property(c => c.Situation).IsRequired();
 
+        builder.Property(c => c.RequestedDate);
+        builder.Property(c => c.ResponsedDate);
+
     }
 }

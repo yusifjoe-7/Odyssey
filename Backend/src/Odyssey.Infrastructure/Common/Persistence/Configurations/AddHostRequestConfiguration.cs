@@ -17,6 +17,9 @@ public class AddHostRequestConfiguration : IEntityTypeConfiguration<AddHostReque
         builder.Property(a => a.Description).HasMaxLength(1000);
         builder.Property(a => a.Situation).IsRequired();
 
+        builder.Property(a => a.RequestedDate);
+        builder.Property(a => a.ResponsedDate);
+
         builder.HasOne(a => a.Owner)
             .WithMany()
             .HasForeignKey(a => a.OwnerUserName)

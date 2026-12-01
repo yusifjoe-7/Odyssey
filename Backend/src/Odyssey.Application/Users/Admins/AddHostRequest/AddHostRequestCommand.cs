@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Http;
 
-namespace Odyssey.Application.Host.Add;
+namespace Odyssey.Application.Users.Admins.AddHostRequest;
 
 public record AddHostRequestCommand(
     string OwnerUserName,

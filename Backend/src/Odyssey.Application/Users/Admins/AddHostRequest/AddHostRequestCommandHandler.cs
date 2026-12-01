@@ -4,7 +4,7 @@ using Odyssey.Application.Common.Storage;
 using Odyssey.Domain.Common;
 using Odyssey.Domain.Hosts;
 
-namespace Odyssey.Application.Host.Add;
+namespace Odyssey.Application.Users.Admins.AddHostRequest;
 
 public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestCommand>
 {
