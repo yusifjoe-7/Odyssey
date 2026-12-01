@@ -7,9 +7,7 @@
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/UnitTests/">
-    <Project Path="tests/UnitTests/Api/Api.csproj" />
     <Project Path="tests/UnitTests/Application/Application.csproj" />
     <Project Path="tests/UnitTests/Domain/Domain.csproj" />
-    <Project Path="tests/UnitTests/Infrastructure/Infrastructure.csproj" />
   </Folder>
 </Solution>

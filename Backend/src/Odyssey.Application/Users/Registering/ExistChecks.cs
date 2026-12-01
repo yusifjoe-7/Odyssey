@@ -3,9 +3,9 @@ using Odyssey.Domain.Users;
 
 namespace Odyssey.Application.Users.Registering;
 
-public static class ExistChecks
+public class ExistChecks
 {
-    public static void Check(IQueryable<User>  results, User user )
+    public void Check(IQueryable<User>  results, User user )
     {
         foreach (var res in results)
         {

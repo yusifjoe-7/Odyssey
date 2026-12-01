@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 
-namespace Odyssey.Application.DOTs;
+namespace Odyssey.Application.DOTs.Host;
 
 public class AddHostRequestRequest
 {

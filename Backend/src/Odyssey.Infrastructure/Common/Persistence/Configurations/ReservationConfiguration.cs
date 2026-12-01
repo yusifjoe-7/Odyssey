@@ -20,7 +20,6 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
         // CustomerUserName / customer are now optional.
         builder.Property(r => r.CustomerUserName).IsRequired(false).HasMaxLength(200);
         builder.Property(r => r.HostId).IsRequired();
-        builder.Property(r => r.BusyWith).IsRequired();
         builder.Property(r => r.From).IsRequired();
         builder.Property(r => r.To).IsRequired();
 
@@ -45,5 +44,7 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
             .HasForeignKey(r => r.HostId)
             .HasPrincipalKey(h => h.Id)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Ignore(r => r.BusyWith);
     }
 }

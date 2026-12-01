@@ -21,7 +21,7 @@ public class Reservation
 
     public decimal TotalPrice { get; set; }
 
-    public BusyTypes BusyWith { get; set; }
+    public BusyTypes BusyWith  => string.IsNullOrEmpty(CustomerUserName)? BusyTypes.Reservations : BusyTypes.OwnerPersonalReasons;
 
     public DateOnly From { get; set; }
     public DateOnly To { get; set; }

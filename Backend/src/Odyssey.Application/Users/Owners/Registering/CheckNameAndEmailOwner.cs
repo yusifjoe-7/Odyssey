@@ -4,13 +4,13 @@ using Odyssey.Domain.Users;
 
 namespace Odyssey.Application.Users.Owners.Registering;
 
-public class CheckNameAndEmailOwner(IOwnerDb context)
+public class CheckNameAndEmailOwner(IOwnerDb context, ExistChecks EX)
 {
     public async Task Check(User user)
     {
 
         // get bouth in one query for butter performance
         var results = context.Owners.Where(a => a.Email == user.Email || a.UserName == user.UserName );
-        ExistChecks.Check(results, user);
+        EX.Check(results, user);
     }
 }

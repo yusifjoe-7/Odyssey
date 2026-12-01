@@ -16,7 +16,7 @@ public class AddHostRequestConfiguration : IEntityTypeConfiguration<AddHostReque
         builder.Property(a => a.OwnerUserName).IsRequired().HasMaxLength(200);
         builder.Property(a => a.Description).HasMaxLength(1000);
         builder.Property(a => a.PricePerNight).IsRequired();
-        builder.Property(a => a.PropertyArea).IsRequired();
+        builder.Property(a => a.PropertyAreaSize).IsRequired();
         builder.Property(a => a.MainImage).IsRequired().HasMaxLength(1000);
         builder.Property(a => a.Situation).IsRequired();
 

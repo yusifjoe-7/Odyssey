@@ -4,7 +4,7 @@ using Odyssey.Domain.Users;
 
 namespace Odyssey.Application.Users.Admins.Registering;
 
-public class CheckNameAndEmailAdmin(IAdminDb context)
+public class CheckNameAndEmailAdmin(IAdminDb context, ExistChecks EX)
 {
     public async Task Check(User user)
     {
@@ -12,6 +12,6 @@ public class CheckNameAndEmailAdmin(IAdminDb context)
         // get bouth in one query for butter performance
         var results = context.Admins.Where(a => a.Email == user.Email || a.UserName == user.UserName );
         
-        ExistChecks.Check(results, user);
+        EX.Check(results, user);
     }
 }

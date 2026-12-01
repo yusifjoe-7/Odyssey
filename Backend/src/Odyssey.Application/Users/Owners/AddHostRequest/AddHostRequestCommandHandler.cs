@@ -61,7 +61,7 @@ public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestComman
             Owner = owner,
             Description = request.Description,
             PricePerNight = request.PricePerNight,
-            PropertyArea = request.PropertyArea,
+            PropertyAreaSize = request.PropertyArea,
             MainImage = mainImageKey,
             Situation = AddRequestState.WAITING,
         };

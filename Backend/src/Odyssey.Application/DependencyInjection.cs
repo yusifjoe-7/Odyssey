@@ -2,11 +2,12 @@
 using Odyssey.Application.Users.Admins.Registering;
 using Odyssey.Application.Users.Owners.Registering;
 using Odyssey.Application.Users.Customers.Registering;
-namespace Odyssey.Application;
-
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Odyssey.Application.Behavior;
+using Odyssey.Application.Users.Registering;
+
+namespace Odyssey.Application;
 
 public static class DependencyInjection
 {
@@ -30,6 +31,8 @@ public static class DependencyInjection
         services.AddScoped<CheckNameAndEmailCustomer>();
         services.AddScoped<CheckNameAndEmailOwner>();
         services.AddScoped<CheckNameAndEmailAdmin>();
+
+        services.AddScoped<ExistChecks>();
 
         return services;
     }

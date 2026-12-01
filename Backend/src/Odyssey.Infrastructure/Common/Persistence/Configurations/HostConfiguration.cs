@@ -29,6 +29,19 @@ public class HostConfiguration : IEntityTypeConfiguration<Host>
         builder.Property(h => h.MainImage).IsRequired().HasMaxLength(1000);
 
         builder.HasIndex(h => h.PricePerNight);
+
+        builder.HasGeneratedTsVectorColumn(
+        h => h.SearchVector,
+        "english",
+        h => new
+        {
+            h.Description,
+            h.PropertyLocation
+        })
+        .HasIndex(p => p.SearchVector)
+        .HasMethod("GIN");
+
+        builder.HasIndex(h => h.PropertyAreaSize);
             
     }
 }
