@@ -23,7 +23,7 @@ public class HostConfiguration : IEntityTypeConfiguration<Host>
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(h => h.PricePerNight)
-            .HasColumnName("decimal(8, 1)") // using limeted space will only be a problem if i added defrint Currencies
+            .HasColumnType("decimal(8, 1)") // using limeted space will only be a problem if i added defrint Currencies
             .IsRequired();                  //so i will not
 
         builder.Property(h => h.MainImage).IsRequired().HasMaxLength(1000);
