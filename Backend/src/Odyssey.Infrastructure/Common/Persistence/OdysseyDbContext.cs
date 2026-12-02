@@ -1,8 +1,9 @@
 using System;
-
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Odyssey.Application.Common.Persistence.Interfaces;
 using Odyssey.Domain.ChatSystem;
+using Odyssey.Domain.Common;
 using Odyssey.Domain.Hosts;
 using Odyssey.Domain.Reservations;
 using Odyssey.Domain.Reviews;
@@ -36,7 +37,17 @@ public class OdysseyDbContext : DbContext,
     IRefreshTokenDb,
     IUserDb
 {
-    public OdysseyDbContext(DbContextOptions<OdysseyDbContext> options) : base(options) { }
+    private readonly IPublisher _publisher;
+
+
+    public OdysseyDbContext(
+        DbContextOptions<OdysseyDbContext> options,
+        IPublisher publisher
+    ) : base(options)
+    {
+        _publisher = publisher;
+       
+    }
 
     public DbSet<Conversation> Conversations => Set<Conversation>();
     public DbSet<Message> Messages => Set<Message>();
@@ -96,4 +107,37 @@ public class OdysseyDbContext : DbContext,
 
         base.OnModelCreating(modelBuilder);
     }
+
+
+    public override async Task<int> SaveChangesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        await DispatchDomainEvents(cancellationToken);
+
+        return await base.SaveChangesAsync(cancellationToken);
+    }
+
+    private async Task DispatchDomainEvents(
+    CancellationToken cancellationToken)
+{
+    var entities = ChangeTracker
+        .Entries<Entity>()
+        .Where(e => e.Entity.DomainEvents.Any())
+        .Select(e => e.Entity)
+        .ToList();
+
+    var domainEvents = entities
+        .SelectMany(e => e.DomainEvents)
+        .ToList();
+
+    foreach (var domainEvent in domainEvents)
+    {
+        await _publisher.Publish(domainEvent, cancellationToken);
+    }
+
+    foreach (var entity in entities)
+    {
+        entity.ClearDomainEvents();
+    }
+}
 }
