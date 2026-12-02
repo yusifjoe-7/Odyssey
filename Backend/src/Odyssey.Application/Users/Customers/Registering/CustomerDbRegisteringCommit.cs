@@ -1,8 +1,9 @@
 using System;
 using Odyssey.Application.Common.Persistence.Interfaces;
 using Odyssey.Application.Users.Registering;
-using Odyssey.Domain.Users;
 using Odyssey.Domain.Users.Customers;
+using User = Odyssey.Domain.Users.User;
+using Odyssey.Domain.Users;
 
 namespace Odyssey.Application.Users.Customers.Registering;
 
@@ -13,9 +14,9 @@ public class CustomerDbRegisteringCommit(ICustomerDb context, CheckNameAndEmailC
     {
         await Checker.Check(user);
 
-        user.role = Role.Owner;
+        var customer = new Customer(user);
 
-        context.Customers.Add((Customer)user);
+        context.Customers.Add(customer);
 
         await context.SaveChangesAsync(cancellationToken);
         return user.Id;

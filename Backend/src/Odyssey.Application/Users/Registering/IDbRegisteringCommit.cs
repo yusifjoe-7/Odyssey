@@ -1,5 +1,5 @@
 using System;
-using Odyssey.Domain.Users;
+using User = Odyssey.Domain.Users.User;
 
 namespace Odyssey.Application.Users.Registering;
 

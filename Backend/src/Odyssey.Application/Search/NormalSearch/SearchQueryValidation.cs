@@ -2,9 +2,9 @@ using FluentValidation;
 
 namespace Odyssey.Application.Search.NormalSearch;
 
-public class SearchCommandValidation : AbstractValidator<SearchCommand>
+public class SearchQueryValidation : AbstractValidator<SearchQuery>
 {
-    public SearchCommandValidation()
+    public SearchQueryValidation()
     {
         RuleFor(c => c.q)
             .MaximumLength(100)

@@ -2,12 +2,13 @@ using System;
 using System.Diagnostics;
 using MediatR;
 using Odyssey.Application.Common.Storage;
-using Odyssey.Application.Exceptons;
+using Odyssey.Domain.Exceptions;
 using Odyssey.Domain.Common.Security;
-using Odyssey.Domain.Users;
 using Odyssey.Application.Users.Admins.Registering;
 using Odyssey.Application.Users.Owners.Registering;
 using Odyssey.Application.Users.Customers.Registering;
+using Odyssey.Domain.Users;
+using User = Odyssey.Domain.Users.User;
 
 namespace Odyssey.Application.Users.Registering;
 
@@ -39,12 +40,12 @@ public class RegisteringCommandHandler : IRequestHandler<RegisteringCommand, Gui
         var hashed = PasswordHasher.Hash(registeringCommand.Password);
 
         User user = new User
-            {
-                Name = $"{registeringCommand.FristName} {registeringCommand.SecondName}",
-                UserName = registeringCommand.UserName,
-                Email = registeringCommand.Email,
-                HashedPassword = hashed,
-            };
+            (
+                 $"{registeringCommand.FristName} {registeringCommand.SecondName}",
+                registeringCommand.UserName,
+                registeringCommand.Email,
+                hashed
+            );
 
 
         IDbRegisteringCommit Commiter = registeringCommand.Role switch

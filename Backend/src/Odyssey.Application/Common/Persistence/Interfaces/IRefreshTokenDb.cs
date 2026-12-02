@@ -1,6 +1,7 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Odyssey.Domain.Users;
+using User = Odyssey.Domain.Users.User;
 
 namespace Odyssey.Application.Common.Persistence.Interfaces;
 

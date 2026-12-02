@@ -1,4 +1,4 @@
-namespace Odyssey.Application.Exceptons;
+namespace Odyssey.Domain.Exceptions;
 
 public class EmailAlreadyExistsException : Exception
 {

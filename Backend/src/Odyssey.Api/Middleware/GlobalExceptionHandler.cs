@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Odyssey.Application.Exceptons;
+using Odyssey.Domain.Exceptions;
 using Odyssey.Domain.Exceptions;
 
 namespace Odyssey.Api.Middleware;

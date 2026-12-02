@@ -1,4 +1,4 @@
-using Odyssey.Domain.Users;
+using User = Odyssey.Domain.Users.User;
 
 namespace Odyssey.Application.Common.Persistence.Interfaces;
 

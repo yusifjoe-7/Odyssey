@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NpgsqlTypes;
 using Odyssey.Domain.Hosts;
 using Odyssey.Domain.Users.Owners;
 
@@ -30,16 +31,13 @@ public class HostConfiguration : IEntityTypeConfiguration<Host>
 
         builder.HasIndex(h => h.PricePerNight);
 
-        builder.HasGeneratedTsVectorColumn(
-        h => h.SearchVector,
-        "english",
-        h => new
-        {
-            h.Description,
-            h.PropertyLocation
-        })
-        .HasIndex(p => p.SearchVector)
-        .HasMethod("GIN");
+       builder.Property<NpgsqlTsVector>("SearchVector")
+            .HasComputedColumnSql(
+                @"to_tsvector('english', coalesce(""Description"", '') || ' ' || coalesce(""PropertyLocation"", ''))",
+                stored: true);
+
+        builder.HasIndex("SearchVector")
+            .HasMethod("GIN");
 
         builder.HasIndex(h => h.PropertyAreaSize);
             

@@ -1,6 +1,6 @@
 using Odyssey.Application.Common.Persistence.Interfaces;
 using Odyssey.Application.Users.Registering;
-using Odyssey.Domain.Users;
+using User = Odyssey.Domain.Users.User;
 
 namespace Odyssey.Application.Users.Admins.Registering;
 

@@ -1,7 +1,8 @@
-using Odyssey.Application.Exceptons;
-using Odyssey.Domain.Users;
+using Odyssey.Domain.Exceptions;
 
 namespace Odyssey.Application.Users.Registering;
+
+using User = Odyssey.Domain.Users.User;
 
 public class ExistChecks
 {

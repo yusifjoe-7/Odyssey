@@ -12,7 +12,6 @@ namespace Odyssey.Application.Users.Owners.AddHostRequest;
 
 public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestCommand>
 {
-    private const int MaxHostRequests = 5;
 
     private readonly IAddHostRequestDb _db;
     private readonly IOwnerDb _ownerDb;
@@ -43,9 +42,9 @@ public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestComman
             .FirstOrDefaultAsync(o => o.UserName == ownerUserName, cancellationToken)
             ?? throw new NotFoundException($"Owner {ownerUserName} not found");
 
-        // Check: only allowed while under 5.
-        if (owner.RequestLimet >= MaxHostRequests)
-            throw new OutOfHostRequestLimet($"Owner {owner.UserName} has reached the host request limit ({MaxHostRequests}).");
+
+        owner.AddAnotherRequest();
+ 
 
         // 1) Add the images first (MinIO). Main image is separate; the rest are HostImages.
         var mainImageKey = await _uploadFileStorage.UploadAsync(request.MainImage, cancellationToken);
@@ -55,24 +54,21 @@ public class AddHostRequestCommandHandler : IRequestHandler<AddHostRequestComman
             : Enumerable.Empty<string>();
 
         // 2) Then the data itselfs.
-        var addHostRequest = new Odyssey.Domain.Hosts.AddHostRequest
-        {
-            OwnerUserName = ownerUserName,
-            Owner = owner,
-            Description = request.Description,
-            PricePerNight = request.PricePerNight,
-            PropertyAreaSize = request.PropertyArea,
-            MainImage = mainImageKey,
-            Situation = AddRequestState.WAITING,
-        };
+        var addHostRequest = new Odyssey.Domain.Hosts.AddHostRequest(
+            ownerUserName,
+            owner,
+            request.Description,
+            request.PricePerNight,
+            request.PropertyArea,
+            request.PropertyLocation,
+            mainImageKey
+        );
+
 
         foreach (var imageKey in hostImageKeys)
-            addHostRequest.HostImages.Add(new HostImages { ImageKey = imageKey });
+            addHostRequest.HostImages.Add(new HostImages (addHostRequest.Id, imageKey) );
 
         _db.AddHostRequests.Add(addHostRequest);
-
-        // At the end, add one.
-        owner.RequestLimet++;
 
         await _db.SaveChangesAsync(cancellationToken);
     }

@@ -1,13 +1,43 @@
 using System;
 using Odyssey.Domain.Common;
+using Odyssey.Domain.Exceptions;
+using Odyssey.Domain.Users.Owners;
 
 namespace Odyssey.Domain.Hosts;
 
 public class AddHostRequest : Host
 {
-    public AddRequestState Situation { get; set; } = AddRequestState.WAITING;
+    public AddRequestState Situation { get; private set; }= AddRequestState.WAITING;
 
-    public DateTime? RequestedDate { get; set; }
+    public DateTime RequestedDate { get; } = DateTime.Now;
 
-    public DateTime? ResponsedDate { get; set; }
+    public DateTime? ResponsedDate { get; private set; }
+
+    public void Accept()
+    {
+        if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
+        Situation = AddRequestState.APPROVED;
+        ResponsedDate = DateTime.Now;
+    }
+
+    public void Reject()
+    {
+        if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
+        Situation = AddRequestState.REJECTED;
+        ResponsedDate = DateTime.Now;
+    }
+
+    public AddHostRequest(string ownerUserName, Owner owner, string description, decimal pricePerNight,
+                int propertyAreaSize, string propertyLocation, string mainImage)
+    {
+        Id = Guid.NewGuid();
+        OwnerUserName = ownerUserName;
+        Owner = owner;
+        Description = description;
+        PricePerNight = pricePerNight;
+        PropertyAreaSize = propertyAreaSize;
+        PropertyLocation = propertyLocation;
+        MainImage = mainImage;
+    }
+
 }

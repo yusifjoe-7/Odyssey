@@ -33,5 +33,11 @@ public class AddHostRequestCommandValidation : AbstractValidator<AddHostRequestC
         RuleFor(c => c.HostImages)
             .NotNull()
             .WithMessage("HostImages canot be null");
+
+        RuleFor(c => c.PropertyLocation)
+            .NotEmpty()
+            .WithMessage("Property Location canot be empty")
+            .MaximumLength(1000)
+            .WithMessage("Property Location is too long");
     }
 }

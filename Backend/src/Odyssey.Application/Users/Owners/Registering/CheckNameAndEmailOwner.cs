@@ -1,8 +1,9 @@
 using Odyssey.Application.Common.Persistence.Interfaces;
 using Odyssey.Application.Users.Registering;
-using Odyssey.Domain.Users;
 
 namespace Odyssey.Application.Users.Owners.Registering;
+
+using User = Odyssey.Domain.Users.User;
 
 public class CheckNameAndEmailOwner(IOwnerDb context, ExistChecks EX)
 {

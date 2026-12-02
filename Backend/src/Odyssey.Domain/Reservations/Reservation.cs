@@ -7,22 +7,44 @@ namespace Odyssey.Domain.Reservations;
 
 public class Reservation
 {
-    // this UUID becuase i think the user will need it in case somthing went wrong, to make a report 
-    public Guid Id { get; set; }
-    
-    public string OwnerUserName { get; set; }
-    public Owner Owner { get; set; }
+    // This Guid is exposed to the user so they can use it to file a report if something goes wrong
+    public Guid Id { get; private set; }
 
-    public string? CustomerUserName { get; set; }
-    public Customer? customer { get; set; }
-    
-    public Guid HostId { get; set; }
-    public Host host { get; set; }
+    public string OwnerUserName { get; private set; } = null!;
+    public Owner Owner { get; private set; } = null!;
 
-    public decimal TotalPrice { get; set; }
+    public string? CustomerUserName { get; private set; }
+    public Customer? Customer { get; private set; }
 
-    public BusyTypes BusyWith  => string.IsNullOrEmpty(CustomerUserName)? BusyTypes.Reservations : BusyTypes.OwnerPersonalReasons;
+    public Guid HostId { get; private set; }
+    public Host Host { get; private set; } = null!;
 
-    public DateOnly From { get; set; }
-    public DateOnly To { get; set; }
+    public decimal TotalPrice { get; private set; }
+
+    public BusyTypes BusyWith => string.IsNullOrEmpty(CustomerUserName)
+        ? BusyTypes.Reservations
+        : BusyTypes.OwnerPersonalReasons;
+
+    public DateOnly From { get; private set; }
+    public DateOnly To { get; private set; }
+
+    // Required by EF Core for materialization
+    private Reservation() { }
+
+    public Reservation(
+        string ownerUserName,
+        Guid hostId,
+        decimal totalPrice,
+        DateOnly from,
+        DateOnly to,
+        string? customerUserName = null)
+    {
+        Id = Guid.NewGuid();
+        OwnerUserName = ownerUserName;
+        HostId = hostId;
+        TotalPrice = totalPrice;
+        From = from;
+        To = to;
+        CustomerUserName = customerUserName;
+    }
 }
