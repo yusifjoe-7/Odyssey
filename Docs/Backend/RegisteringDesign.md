@@ -72,14 +72,18 @@ flowchart TD
     H -->|Owner| J[OwnerDbRegisteringCommit]
     H -->|Admin| K[AdminDbRegisteringCommit]
 
-    J --> L[CheckNameAndEmailOwner]
-    L --> M[ExistChecks]
-    M -->|No duplicates| N[Save Owner]
+    I --> IC[CheckNameAndEmailCustomer]
+    J --> JC[CheckNameAndEmailOwner]
+    K --> KC[CheckNameAndEmailAdmin]
 
-    I --> O[Save Customer]
-    K --> P[Save Admin]
+    IC --> IE{ExistChecks}
+    JC --> IE{ExistChecks}
+    KC --> IE{ExistChecks}
 
-    N --> Q[Return User ID]
-    O --> Q
-    P --> Q
+    IE -->|No duplicates Customer| O[Save Customer]
+    IE -->|No duplicates Owner| N[Save Owner]
+    IE -->|No duplicates Admin| P[Save Admin]
+
+    IE -->|Duplicate found| X[Return Error]
+    
 ```
