@@ -24,5 +24,8 @@ public class CreateAdminRequestConfiguration : IEntityTypeConfiguration<CreateAd
         builder.Property(c => c.RequestedDate);
         builder.Property(c => c.ResponsedDate);
 
+        builder.Property(c => c.DecideWithUser);
+        builder.HasIndex(c => c.DecideWithUser);
+
     }
 }

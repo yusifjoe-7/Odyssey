@@ -1,6 +1,7 @@
 using System;
 using Odyssey.Domain.Common;
 using Odyssey.Domain.Exceptions;
+using Odyssey.Domain.Hosts.Event;
 using Odyssey.Domain.Users.Owners;
 
 namespace Odyssey.Domain.Hosts;
@@ -18,6 +19,7 @@ public class AddHostRequest : Host
         if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
         Situation = AddRequestState.APPROVED;
         ResponsedDate = DateTime.Now;
+        AddDomainEvent(new HostSituationUpdatedEvent(Id, Situation));
     }
 
     public void Reject()
@@ -25,6 +27,7 @@ public class AddHostRequest : Host
         if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
         Situation = AddRequestState.REJECTED;
         ResponsedDate = DateTime.Now;
+        AddDomainEvent(new HostSituationUpdatedEvent(Id, Situation));
     }
 
     public AddHostRequest(string ownerUserName, Owner owner, string description, decimal pricePerNight,

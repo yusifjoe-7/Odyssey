@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Odyssey.Application.Common.Persistence.Interfaces;
-using Odyssey.Infrastructure.Common;
+using Odyssey.Application.Common.Extentions;
 namespace Odyssey.Application.Search.NormalSearch;
 
 public class SearchQueryHandler : IRequestHandler<SearchQuery, Odyssey.Domain.Hosts.Host[]>

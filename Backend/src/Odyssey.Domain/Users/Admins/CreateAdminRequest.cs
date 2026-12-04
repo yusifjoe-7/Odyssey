@@ -2,6 +2,8 @@
 using Odyssey.Domain.Common;
 using Odyssey.Domain.Users;
 using Odyssey.Domain.Exceptions;
+using Odyssey.Domain.Common.Interfaces;
+using Odyssey.Domain.Users.Admins.Event;
 
 namespace Odyssey.Domain.Users.Admins;
 
@@ -13,7 +15,22 @@ public class CreateAdminRequest : Admin
 
     public DateTime? ResponsedDate { get; private set; }
 
-    public string? ApprovedWithCode { get; private set; }
+    public string? DecideWithUser { get; private set; }
+
+    private readonly List<IDomainEvent> _domainEvents = [];
+
+    public IReadOnlyCollection<IDomainEvent> DomainEvents
+        => _domainEvents.AsReadOnly();
+
+    protected void AddDomainEvent(IDomainEvent domainEvent)
+    {
+        _domainEvents.Add(domainEvent);
+    }
+
+    public void ClearDomainEvents()
+    {
+        _domainEvents.Clear();
+    }
 
     private CreateAdminRequest() : base("", "", "", "") { }
 
@@ -27,20 +44,22 @@ public class CreateAdminRequest : Admin
         this.role = Role.Admin;
     }
     
-    public void Accept(string ApprovedWithCode)
+    public void Accept(string DecideWithUser)
     {
         if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
         Situation = AddRequestState.APPROVED;
         ResponsedDate = DateTime.Now;
-        this.ApprovedWithCode = ApprovedWithCode;
+        this.DecideWithUser = DecideWithUser;
+        AddDomainEvent(new AdminSituationUpdatedEvent(Id, Situation));
     }
 
-    public void Reject(string ApprovedWithCode)
+    public void Reject(string DecideWithUser)
     {
         if(ResponsedDate != null || Situation != AddRequestState.WAITING) throw new DecisionAlreadyMade("Decision has already been made.");
         Situation = AddRequestState.REJECTED;
         ResponsedDate = DateTime.Now;
-        this.ApprovedWithCode = ApprovedWithCode;
+        this.DecideWithUser = DecideWithUser;
+        AddDomainEvent(new AdminSituationUpdatedEvent(Id, Situation));
     }
 
 

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NpgsqlTypes;
 using HostEntity = Odyssey.Domain.Hosts.Host;
 
-namespace Odyssey.Infrastructure.Common;
+namespace Odyssey.Application.Common.Extentions;
 
 public static class HostQueryExtensions
 {
