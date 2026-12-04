@@ -33,13 +33,13 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
             .HasPrincipalKey(o => o.UserName)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(r => r.customer)
+        builder.HasOne(r => r.Customer)
             .WithMany()
             .HasForeignKey(r => r.CustomerUserName)
             .HasPrincipalKey(cu => cu.UserName)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(r => r.host)
+        builder.HasOne(r => r.Host)
             .WithMany()
             .HasForeignKey(r => r.HostId)
             .HasPrincipalKey(h => h.Id)

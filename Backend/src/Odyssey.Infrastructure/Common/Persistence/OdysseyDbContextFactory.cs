@@ -21,6 +21,6 @@ public class OdysseyDbContextFactory : IDesignTimeDbContextFactory<OdysseyDbCont
         var optionsBuilder = new DbContextOptionsBuilder<OdysseyDbContext>();
         optionsBuilder.UseNpgsql(connectionString);
 
-        return new OdysseyDbContext(optionsBuilder.Options);
+        return new OdysseyDbContext(optionsBuilder.Options, null!);
     }
 }
