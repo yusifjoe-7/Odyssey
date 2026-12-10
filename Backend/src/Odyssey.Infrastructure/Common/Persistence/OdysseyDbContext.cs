@@ -76,13 +76,16 @@ public class OdysseyDbContext : DbContext,
     public async Task<User?> FindUserByUserNameAsync(string userName, CancellationToken cancellationToken = default)
     {
         // User hierarchy uses TPC; no single Users table, so search each concrete table.
-        User? user = await Admins.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
+        User? user = await Customers.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
         if (user is not null) return user;
 
-        user = await Customers.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
+        user = await Owners.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
         if (user is not null) return user;
 
-        return await Owners.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
+        user = await Admins.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);
+        if (user is not null) return user;
+
+        return await SuperUsers.FirstOrDefaultAsync(u => u.UserName == userName, cancellationToken);;
     }
 
     public async Task<User?> FindUserAsync(Guid userId, CancellationToken cancellationToken = default)

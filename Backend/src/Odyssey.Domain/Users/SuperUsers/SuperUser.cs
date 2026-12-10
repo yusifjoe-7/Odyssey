@@ -1,9 +1,8 @@
 
 namespace Odyssey.Domain.Users.SuperUsers;
 
-public class SuperUser 
+public class SuperUser : User
 {
-    public int Id {get; set;}
-    public string UserName {get; set;} // unique 
-    public string HashedPassword { get; set; }
+    public SuperUser(string name, string userName, string email, string hashedPassword) 
+    : base(name, userName, email, hashedPassword) { }
 }

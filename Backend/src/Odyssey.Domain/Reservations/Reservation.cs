@@ -7,6 +7,16 @@ namespace Odyssey.Domain.Reservations;
 
 public class Reservation
 {
+
+    /// <summary>
+    /// 
+    ///  it should impl from Entity but for now there is no reason for that.
+    ///  the DomainEvents doing nothing for now,
+    ///  and untill now all the ideas that cames to me to put on the domatin events is noting practical
+    /// 
+    /// </summary>
+    /// 
+
     // This Guid is exposed to the user so they can use it to file a report if something goes wrong
     public Guid Id { get; private set; }
 
