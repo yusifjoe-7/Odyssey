@@ -13,6 +13,8 @@ public class AddHostRequest
 
     public required int PropertyArea { get; set; }
 
+    public required string PropertyLocation { get; set; }
+
     public required IFormFile MainImage { get; set; }
 
     public List<IFormFile> HostImages { get; set; } 

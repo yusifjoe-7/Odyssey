@@ -64,7 +64,12 @@ builder.Services.AddScoped<ICreateAdminRequestDb>(sp => sp.GetRequiredService<Od
 builder.Services.AddScoped<ICustomerDb>(sp => sp.GetRequiredService<OdysseyDbContext>());
 builder.Services.AddScoped<IOwnerDb>(sp => sp.GetRequiredService<OdysseyDbContext>());
 
-
+builder.Services.AddMemoryCache(options =>
+{
+    options.SizeLimit = 10_000;
+    options.ExpirationScanFrequency = TimeSpan.FromMinutes(2);
+    options.CompactionPercentage = 0.25;
+});
 
 
 
