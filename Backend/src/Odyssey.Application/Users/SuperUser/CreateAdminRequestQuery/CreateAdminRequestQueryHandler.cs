@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Odyssey.Application.Common.Persistence.Interfaces;
 using Odyssey.Domain.Common;
 using Odyssey.Domain.Users.Admins;
+using Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 
-namespace Odyssey.Application.Users.SuperUser;
+namespace Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 
 public class CreateAdminRequestQueryHandler : IRequestHandler<CreateAdminRequestQuery, IReadOnlyList<CreateAdminRequest>>
 {

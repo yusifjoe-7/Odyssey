@@ -36,9 +36,38 @@ public class AuthController : V1BaseController
         return Ok(result);
     }
 
-    [HttpPost("register")]
-    public async Task<ActionResult<Guid>> Register(
+    [HttpPost("register/customer")]
+    public async Task<ActionResult<Guid>> RegisterCustomer(
         [FromForm] RegisterUserRequest request,
+        CancellationToken cancellationToken)
+    {
+        var userId = await RegisterUser(request, "Customer", cancellationToken);
+        return Ok(userId);
+    }
+
+    [HttpPost("register/owner")]
+    public async Task<ActionResult<Guid>> RegisterOwner(
+        [FromForm] RegisterUserRequest request,
+        CancellationToken cancellationToken)
+    {
+        var userId = await RegisterUser(request, "Owner", cancellationToken);
+        return Ok(userId);
+    }
+
+    [HttpPost("register/admin")]
+    public async Task<ActionResult<Guid>> RegisterAdmin(
+        [FromForm] RegisterUserRequest request,
+        CancellationToken cancellationToken)
+    {
+        var userId = await RegisterUser(request, "Admin", cancellationToken);
+        return Ok(userId);
+    }
+
+    // There is no public register endpoint for SuperUser: superusers are created
+    // only through the admin request flow handled by the SuperUser controller.
+    private async Task<Guid> RegisterUser(
+        RegisterUserRequest request,
+        string role,
         CancellationToken cancellationToken)
     {
         var command = new RegisteringCommand(
@@ -47,11 +76,10 @@ public class AuthController : V1BaseController
             request.UserName,
             request.Email,
             request.Password,
-            RoleToRegister(request),          // Role is inferred from the route/caller context
+            role,
             request.Image);
 
-        var userId = await _sender.Send(command, cancellationToken);
-        return Ok(userId);
+        return await _sender.Send(command, cancellationToken);
     }
 
     [HttpPost("logout")]
@@ -70,12 +98,5 @@ public class AuthController : V1BaseController
     {
         var result = await _sender.Send(command, cancellationToken);
         return Ok(result);
-    }
-
-    private static string RoleToRegister(RegisterUserRequest request)
-    {
-        // The DTO carries no role; default to Customer. Callers that need
-        // Owner/Admin registration should supply the role explicitly.
-        return "Customer";
     }
 }

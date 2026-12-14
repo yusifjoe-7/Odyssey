@@ -2,7 +2,7 @@ using MediatR;
 using Odyssey.Domain.Common;
 using Odyssey.Domain.Users.Admins;
 
-namespace Odyssey.Application.Users.SuperUser;
+namespace Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 
 /// <summary>
 /// Global query: pending admin-creation requests, earliest requested first.

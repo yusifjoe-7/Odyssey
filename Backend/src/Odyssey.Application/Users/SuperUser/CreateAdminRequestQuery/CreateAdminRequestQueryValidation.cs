@@ -1,6 +1,7 @@
 using FluentValidation;
+using Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 
-namespace Odyssey.Application.Users.SuperUser;
+namespace Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 
 public class CreateAdminRequestQueryValidation : AbstractValidator<CreateAdminRequestQuery>
 {
