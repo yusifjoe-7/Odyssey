@@ -43,4 +43,6 @@ public class AddHostRequest : Host
         MainImage = mainImage;
     }
 
+    protected AddHostRequest() { }
+
 }

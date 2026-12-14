@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Odyssey.Application.Host.GlobalQuery;
 using Odyssey.Application.Search.NormalSearch;
 using Odyssey.Application.Users.Customers.CreateReservation;
+using Odyssey.Application.DOTs.Customer;
 using Odyssey.Application.Users.Customers.GetHostBusyDays;
 
 namespace Odyssey.Api.Controllers.V1.Customer;
@@ -20,12 +21,13 @@ public class CustomerController : CustomerBaseController
     }
 
     [HttpGet("busy-days")]
-    public async Task<ActionResult<Odyssey.Domain.Reservations.Reservation[]>> BusyDays(
+    public async Task<ActionResult<BusyDates[]>> BusyDays(
+        [FromQuery] Guid hostId,
         [FromQuery] DateOnly from,
         [FromQuery] DateOnly to,
         CancellationToken cancellationToken)
     {
-        var result = await _sender.Send(new GetHostBusyDaysCommand(from, to), cancellationToken);
+        var result = await _sender.Send(new GetHostBusyDaysCommand(hostId, from, to), cancellationToken);
         return Ok(result);
     }
 

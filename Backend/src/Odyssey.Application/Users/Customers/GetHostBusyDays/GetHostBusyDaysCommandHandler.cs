@@ -1,20 +1,23 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Odyssey.Application.Common.Persistence.Interfaces;
+using Odyssey.Application.DOTs.Customer;
 using Odyssey.Domain.Reservations;
 
 namespace Odyssey.Application.Users.Customers.GetHostBusyDays;
 
-public class GetHostBusyDaysCommandHandler(IReservationDb DB) : IRequestHandler<GetHostBusyDaysCommand, Reservation[]>
+public class GetHostBusyDaysCommandHandler(IReservationDb DB) : IRequestHandler<GetHostBusyDaysCommand, BusyDates[]>
 {
-    public Task<Odyssey.Domain.Reservations.Reservation[]> Handle(GetHostBusyDaysCommand command, CancellationToken cancellationToken)
+    public async Task<BusyDates[]> Handle(GetHostBusyDaysCommand command, CancellationToken cancellationToken)
     {
-        var Reservations = DB.Reservations
-                                                    .Where(r => r.From >= command.from || r.To <= command.to)
-                                                    .OrderBy(r => r.From)
-                                                    .ToArrayAsync(cancellationToken);
+        var days = await DB.Reservations
+            .Where(r => r.HostId == command.HostId
+                     && r.From <= command.to
+                     && r.To >= command.from)
+            .OrderBy(r => r.From)
+            .Select(r => new BusyDates(r.From, r.To))
+            .ToArrayAsync(cancellationToken);
 
-            return Reservations;
-        
+        return days;
     }
 }

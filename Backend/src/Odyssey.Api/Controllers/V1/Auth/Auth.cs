@@ -21,11 +21,6 @@ public class AuthController : V1BaseController
         _sender = sender;
     }
 
-    [HttpGet]
-    public IActionResult Get()
-    {
-        return Ok();
-    }
 
     [HttpPost("login")]
     public async Task<ActionResult<LoginResult>> Login(

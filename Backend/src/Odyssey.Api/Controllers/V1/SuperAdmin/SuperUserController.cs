@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Odyssey.Application.Users.SuperUser.AcceptAdmin;
+using Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery;
 using Odyssey.Application.Users.SuperUser.RejectAdmin;
 
 namespace Odyssey.Api.Controllers.V1.SuperAdmin;
@@ -23,7 +24,7 @@ public class SuperUserController : SuperUserBaseController
         CancellationToken cancellationToken)
     {
         var result = await _sender.Send(
-            new Odyssey.Application.Users.SuperUser.CreateAdminRequestQuery(numberOfPages),
+            new CreateAdminRequestQuery(numberOfPages),
             cancellationToken);
         return Ok(result);
     }

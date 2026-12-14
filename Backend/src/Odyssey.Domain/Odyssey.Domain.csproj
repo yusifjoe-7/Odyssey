@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="MediatR.Contracts" Version="2.0.1" />
-    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
   </ItemGroup>
 
 </Project>

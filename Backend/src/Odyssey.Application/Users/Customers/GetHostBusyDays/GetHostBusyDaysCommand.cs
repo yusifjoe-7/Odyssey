@@ -1,6 +1,6 @@
 using MediatR;
-using Odyssey.Domain.Reservations;
+using Odyssey.Application.DOTs.Customer;
 
 namespace Odyssey.Application.Users.Customers.GetHostBusyDays;
 
-public record GetHostBusyDaysCommand(DateOnly from, DateOnly to) : IRequest<Reservation[]>;
+public record GetHostBusyDaysCommand(Guid HostId, DateOnly from, DateOnly to) : IRequest<BusyDates[]>;

@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using NpgsqlTypes;
 using Odyssey.Infrastructure.Common.Persistence;
 
 #nullable disable
@@ -70,32 +71,6 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                     b.ToTable("Messages", (string)null);
                 });
 
-            modelBuilder.Entity("Odyssey.Domain.Hosts.AddHostRequest", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<string>("OwnerUserName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<int>("Situation")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("OwnerUserName");
-
-                    b.ToTable("AddHostRequests", (string)null);
-                });
-
             modelBuilder.Entity("Odyssey.Domain.Hosts.Host", b =>
                 {
                     b.Property<Guid>("Id")
@@ -107,7 +82,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
-                    b.Property<string>("MainImageKey")
+                    b.Property<string>("MainImage")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
@@ -118,11 +93,20 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("character varying(200)");
 
                     b.Property<decimal>("PricePerNight")
-                        .HasColumnType("numeric")
-                        .HasColumnName("decimal(8, 1)");
+                        .HasColumnType("decimal(8, 1)");
 
-                    b.Property<int>("PropertyArea")
+                    b.Property<int>("PropertyAreaSize")
                         .HasColumnType("integer");
+
+                    b.Property<string>("PropertyLocation")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasComputedColumnSql("to_tsvector('english', coalesce(\"Description\", '') || ' ' || coalesce(\"PropertyLocation\", ''))", true);
 
                     b.HasKey("Id");
 
@@ -130,7 +114,15 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
 
                     b.HasIndex("PricePerNight");
 
+                    b.HasIndex("PropertyAreaSize");
+
+                    b.HasIndex("SearchVector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "GIN");
+
                     b.ToTable("Hosts", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Odyssey.Domain.Hosts.HostImages", b =>
@@ -139,7 +131,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("AddHostRequestId")
+                    b.Property<Guid>("AddHostRequestId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("HostId")
@@ -150,8 +142,6 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AddHostRequestId");
 
                     b.HasIndex("HostId");
 
@@ -164,7 +154,6 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("CustomerUserName")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
@@ -183,8 +172,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("date");
 
                     b.Property<decimal>("TotalPrice")
-                        .HasColumnType("numeric")
-                        .HasColumnName("decimal(10, 1)");
+                        .HasColumnType("decimal(10, 1)");
 
                     b.HasKey("Id");
 
@@ -209,6 +197,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<byte>("Rate")
+                        .HasMaxLength(5)
                         .HasColumnType("smallint");
 
                     b.Property<string>("ToCustomerUserName")
@@ -240,6 +229,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<byte>("Rate")
+                        .HasMaxLength(5)
                         .HasColumnType("smallint");
 
                     b.Property<Guid>("ToId")
@@ -269,6 +259,7 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<byte>("Rate")
+                        .HasMaxLength(5)
                         .HasColumnType("smallint");
 
                     b.Property<string>("ToOwnerUserName")
@@ -355,48 +346,8 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Admins", (string)null);
-                });
 
-            modelBuilder.Entity("Odyssey.Domain.Users.Admins.CreateAdminRequest", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ApprovedWithCode")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("character varying(300)");
-
-                    b.Property<string>("HashedPassword")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<int>("Situation")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("role")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CreateAdminRequests", (string)null);
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Odyssey.Domain.Users.Customers.Customer", b =>
@@ -471,6 +422,9 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<byte>("RequestLimet")
+                        .HasColumnType("smallint");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -518,6 +472,84 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Odyssey.Domain.Users.SuperUsers.SuperUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("HashedPassword")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("role")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserName")
+                        .IsUnique();
+
+                    b.ToTable("SuperUser", (string)null);
+
+                });
+
+            modelBuilder.Entity("Odyssey.Domain.Hosts.AddHostRequest", b =>
+                {
+                    b.HasBaseType("Odyssey.Domain.Hosts.Host");
+
+                    b.Property<DateTime>("RequestedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ResponsedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Situation")
+                        .HasColumnType("integer");
+
+                    b.ToTable("AddHostRequests", (string)null);
+                });
+
+            modelBuilder.Entity("Odyssey.Domain.Users.Admins.CreateAdminRequest", b =>
+                {
+                    b.HasBaseType("Odyssey.Domain.Users.Admins.Admin");
+
+                    b.Property<string>("DecideWithUser")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("RequestedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ResponsedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Situation")
+                        .HasColumnType("integer");
+
+                    b.HasIndex("DecideWithUser");
+
+                    b.ToTable("CreateAdminRequests", (string)null);
+                });
+
             modelBuilder.Entity("Odyssey.Domain.ChatSystem.Conversation", b =>
                 {
                     b.HasOne("Odyssey.Domain.Users.Customers.Customer", "customer")
@@ -556,18 +588,6 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                     b.Navigation("conversations");
                 });
 
-            modelBuilder.Entity("Odyssey.Domain.Hosts.AddHostRequest", b =>
-                {
-                    b.HasOne("Odyssey.Domain.Users.Owners.Owner", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerUserName")
-                        .HasPrincipalKey("UserName")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Owner");
-                });
-
             modelBuilder.Entity("Odyssey.Domain.Hosts.Host", b =>
                 {
                     b.HasOne("Odyssey.Domain.Users.Owners.Owner", "Owner")
@@ -582,11 +602,6 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
 
             modelBuilder.Entity("Odyssey.Domain.Hosts.HostImages", b =>
                 {
-                    b.HasOne("Odyssey.Domain.Hosts.AddHostRequest", null)
-                        .WithMany("HostImages")
-                        .HasForeignKey("AddHostRequestId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.HasOne("Odyssey.Domain.Hosts.Host", "Host")
                         .WithMany("HostImages")
                         .HasForeignKey("HostId")
@@ -598,14 +613,13 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
 
             modelBuilder.Entity("Odyssey.Domain.Reservations.Reservation", b =>
                 {
-                    b.HasOne("Odyssey.Domain.Users.Customers.Customer", "customer")
+                    b.HasOne("Odyssey.Domain.Users.Customers.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerUserName")
                         .HasPrincipalKey("UserName")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Odyssey.Domain.Hosts.Host", "host")
+                    b.HasOne("Odyssey.Domain.Hosts.Host", "Host")
                         .WithMany()
                         .HasForeignKey("HostId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -618,11 +632,11 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.Navigation("Customer");
+
+                    b.Navigation("Host");
+
                     b.Navigation("Owner");
-
-                    b.Navigation("customer");
-
-                    b.Navigation("host");
                 });
 
             modelBuilder.Entity("Odyssey.Domain.Reviews.Customers.CustomerReview", b =>
@@ -673,7 +687,20 @@ namespace Odyssey.Infrastructure.Common.Persistence.Migrations
 
             modelBuilder.Entity("Odyssey.Domain.Hosts.AddHostRequest", b =>
                 {
-                    b.Navigation("HostImages");
+                    b.HasOne("Odyssey.Domain.Hosts.Host", null)
+                        .WithOne()
+                        .HasForeignKey("Odyssey.Domain.Hosts.AddHostRequest", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Odyssey.Domain.Users.Admins.CreateAdminRequest", b =>
+                {
+                    b.HasOne("Odyssey.Domain.Users.Admins.Admin", null)
+                        .WithOne()
+                        .HasForeignKey("Odyssey.Domain.Users.Admins.CreateAdminRequest", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Odyssey.Domain.Hosts.Host", b =>

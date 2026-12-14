@@ -9,8 +9,6 @@ public class CreateAdminRequestConfiguration : IEntityTypeConfiguration<CreateAd
     public void Configure(EntityTypeBuilder<CreateAdminRequest> builder)
     {
         builder.ToTable("CreateAdminRequests");
-         builder.HasKey(a => a.Id);
-        builder.Property(a => a.Id).ValueGeneratedOnAdd();
 
         // The User base type is excluded from the model, so map inherited properties explicitly.
         builder.Property(a => a.Name).IsRequired().HasMaxLength(200);

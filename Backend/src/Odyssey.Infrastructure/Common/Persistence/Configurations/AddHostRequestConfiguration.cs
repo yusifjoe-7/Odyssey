@@ -10,8 +10,6 @@ public class AddHostRequestConfiguration : IEntityTypeConfiguration<AddHostReque
     public void Configure(EntityTypeBuilder<AddHostRequest> builder)
     {
         builder.ToTable("AddHostRequests");
-        builder.HasKey(a => a.Id);
-        builder.Property(a => a.Id).ValueGeneratedOnAdd();
 
         builder.Property(a => a.OwnerUserName).IsRequired().HasMaxLength(200);
         builder.Property(a => a.Description).HasMaxLength(1000);

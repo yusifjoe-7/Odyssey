@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddScoped<CheckNameAndEmailCustomer>();
         services.AddScoped<CheckNameAndEmailOwner>();
         services.AddScoped<CheckNameAndEmailAdmin>();
+        services.AddScoped<CheckNameAndEmailAdminRequested>();
 
         services.AddScoped<ExistChecks>();
 
